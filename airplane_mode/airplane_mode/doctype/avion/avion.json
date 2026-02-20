@@ -10,7 +10,8 @@
  "field_order": [
   "modelo",
   "aerolinea",
-  "capacidad"
+  "capacidad",
+  "precio_estandar"
  ],
  "fields": [
   {
@@ -34,11 +35,16 @@
    "in_list_view": 1,
    "label": "Capacidad",
    "reqd": 1
+  },
+  {
+   "fieldname": "precio_estandar",
+   "fieldtype": "Currency",
+   "label": "Precio estardar"
   }
  ],
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-02-17 18:47:04.363950",
+ "modified": "2026-02-19 17:13:35.907951",
  "modified_by": "Administrator",
  "module": "Airplane Mode",
  "name": "avion",

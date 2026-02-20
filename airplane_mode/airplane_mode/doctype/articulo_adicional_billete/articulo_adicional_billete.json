@@ -1,0 +1,44 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2026-02-19 16:27:56.438726",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "articulos",
+  "cantidad",
+  "seleccionado"
+ ],
+ "fields": [
+  {
+   "fieldname": "articulos",
+   "fieldtype": "Select",
+   "label": "Extras",
+   "options": "Comida\nBebida\nMaleta extra"
+  },
+  {
+   "fieldname": "cantidad",
+   "fieldtype": "Read Only",
+   "label": "Cantidad"
+  },
+  {
+   "default": "0",
+   "fieldname": "seleccionado",
+   "fieldtype": "Check",
+   "label": "Seleccionado"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-02-19 17:52:26.405747",
+ "modified_by": "Administrator",
+ "module": "Airplane Mode",
+ "name": "Articulo adicional billete",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

@@ -9,7 +9,8 @@
  "field_order": [
   "nombre_cliente",
   "apellido",
-  "fecha_de_nacimiento"
+  "fecha_de_nacimiento",
+  "nombre_completo"
  ],
  "fields": [
   {
@@ -30,6 +31,11 @@
    "in_list_view": 1,
    "label": "Fecha de nacimiento",
    "reqd": 1
+  },
+  {
+   "fieldname": "nombre_completo",
+   "fieldtype": "Read Only",
+   "label": "Nombre completo"
   }
  ],
  "index_web_pages_for_search": 1,
@@ -39,7 +45,7 @@
    "link_fieldname": "pasajero"
   }
  ],
- "modified": "2026-02-19 11:30:05.776260",
+ "modified": "2026-02-20 16:20:33.704016",
  "modified_by": "Administrator",
  "module": "Airplane Mode",
  "name": "nombre_cliente",
@@ -59,8 +65,10 @@
    "write": 1
   }
  ],
+ "search_fields": "nombre_completo",
+ "show_title_field_in_link": 1,
  "sort_field": "modified",
  "sort_order": "DESC",
  "states": [],
- "title_field": "nombre_cliente"
+ "title_field": "nombre_completo"
 }

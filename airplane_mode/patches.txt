@@ -1,0 +1,1 @@
+airplane_mode.airplane_mode.doctype.billete_de_avion.patches.populate_seats.execute

@@ -10,12 +10,21 @@
  "field_order": [
   "seccion_pasajero",
   "pasajero",
+  "status",
   "col_1",
-  "vuelo",
+  "avion",
+  "asiento",
   "seccion_vuelo",
   "aeropuerto_de_origen",
-  "codigo_fuente_del_aeropuerto",
+  "incluye_comida",
+  "incluye_bebida",
+  "incluye_maleta",
+  "precio_vuelo",
   "col_2",
+  "precio_total",
+  "vuelo",
+  "codigo_fuente_del_aeropuerto",
+  "col_3",
   "aeropuerto_de_destino",
   "codigo_de_aeropuerto_de_destino",
   "detalles_de_la_salida_section",
@@ -24,13 +33,13 @@
   "column_break_wqgro",
   "duracion_de_vuelo",
   "amended_from",
-  "status"
+  "estado"
  ],
  "fields": [
   {
    "fieldname": "seccion_pasajero",
    "fieldtype": "Section Break",
-   "label": "Informacion del pasajero"
+   "label": "Informacion del vuelo"
   },
   {
    "fieldname": "pasajero",
@@ -48,15 +57,16 @@
    "fieldname": "vuelo",
    "fieldtype": "Link",
    "label": "Vuelo",
-   "options": "Aeropuerto",
+   "options": "Vuelo",
    "reqd": 1
   },
   {
    "fieldname": "seccion_vuelo",
    "fieldtype": "Section Break",
-   "label": "Informacion de vuelo"
+   "label": "Informacion "
   },
   {
+   "fetch_from": "vuelo.aeropuerto_salida",
    "fieldname": "aeropuerto_de_origen",
    "fieldtype": "Link",
    "in_list_view": 1,
@@ -79,6 +89,7 @@
    "fieldtype": "Column Break"
   },
   {
+   "fetch_from": "vuelo.aeropuerto_entrada",
    "fieldname": "aeropuerto_de_destino",
    "fieldtype": "Link",
    "in_list_view": 1,
@@ -111,7 +122,7 @@
   {
    "fetch_from": "amended_from.duracion_de_vuelo",
    "fieldname": "hora_de_salida",
-   "fieldtype": "Datetime",
+   "fieldtype": "Time",
    "label": "Hora de salida",
    "reqd": 1
   },
@@ -142,12 +153,63 @@
    "label": "Estado",
    "options": "Booked\nChecked-In\nBoarded",
    "reqd": 1
+  },
+  {
+   "fieldname": "avion",
+   "fieldtype": "Link",
+   "label": "Avion",
+   "options": "avion",
+   "reqd": 1
+  },
+  {
+   "fieldname": "asiento",
+   "fieldtype": "Read Only",
+   "label": "Asiento"
+  },
+  {
+   "fetch_from": "avion.precio_estandar",
+   "fieldname": "precio_vuelo",
+   "fieldtype": "Currency",
+   "label": "Precio base"
+  },
+  {
+   "fieldname": "precio_total",
+   "fieldtype": "Read Only",
+   "label": "Precio final"
+  },
+  {
+   "default": "0",
+   "fieldname": "incluye_comida",
+   "fieldtype": "Check",
+   "label": "\u00bfComida? - 25\u20ac"
+  },
+  {
+   "default": "0",
+   "fieldname": "incluye_bebida",
+   "fieldtype": "Check",
+   "label": "\u00bfBebida? - 5\u20ac"
+  },
+  {
+   "default": "0",
+   "fieldname": "incluye_maleta",
+   "fieldtype": "Check",
+   "label": "\u00bfMaleta? - 50\u20ac"
+  },
+  {
+   "fieldname": "col_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "estado",
+   "fieldtype": "Select",
+   "label": "Estado",
+   "options": "Booked\nChecked-in\nBoarded"
   }
  ],
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2026-02-19 10:27:55.069029",
+ "modified": "2026-02-20 09:45:36.203788",
  "modified_by": "Administrator",
  "module": "Airplane Mode",
  "name": "Billete de avion",

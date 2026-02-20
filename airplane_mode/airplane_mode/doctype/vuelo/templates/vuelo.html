@@ -1,0 +1,25 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+<div class="container my-5">
+    <h1>Vuelo: {{ doc.name }}</h1>
+    <div class="card mt-4 shadow-sm">
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6">
+                    <p><strong>Origen:</strong> {{ doc.aeropuerto_salida }} ({{ doc.codigo_aeropuerto_de_salida }})</p>
+                    <p><strong>Destino:</strong> {{ doc.aeropuerto_entrada }} ({{ doc.codigo_aeropuerto_llegada }})</p>
+                    <p><strong>Aerolínea:</strong> {{ doc.aerolinea_vuelo or "No disponible" }}</p>
+                </div>
+                <div class="col-md-6">
+                    <p><strong>Fecha:</strong> {{ frappe.utils.format_date(doc.fecha_salida, "d MMMM, YYYY") }}</p>
+                    <p><strong>Hora:</strong> {{ doc.hora_salida }}</p>
+                    <p><strong>Duración:</strong> {{ frappe.utils.format_duration(doc.duracion) if doc.duracion else "N/A" }}</p>
+                </div>
+            </div>
+            <hr>
+            <a href="/book-flight/new?vuelo={{ doc.name }}" class="btn btn-primary btn-lg">Reservar Vuelo</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

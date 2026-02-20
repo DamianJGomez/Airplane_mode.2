@@ -1,0 +1,23 @@
+<div class="py-3 border-bottom">
+    <div class="row align-items-center">
+        <div class="col-md-9">
+            <h4>
+                {{ doc.codigo_aeropuerto_de_salida }} 
+                <span class="text-muted">✈️</span> 
+                {{ doc.codigo_aeropuerto_llegada }}
+            </h4>
+            <p class="mb-0">
+                <strong>Aerolínea:</strong> {{ doc.aerolinea_vuelo or "No asignada" }}
+            </p>
+            <p class="text-muted mb-0">
+                <small>
+                    <strong>Salida:</strong> {{ frappe.utils.format_date(doc.fecha_salida, "d MMMM, YYYY") }} a las {{ doc.hora_salida }} | 
+                    <strong>Duración:</strong> {{ frappe.utils.format_duration(doc.duracion) if doc.duracion else "N/A" }}
+                </small>
+            </p>
+        </div>
+        <div class="col-md-3 text-md-end">
+            <a href="/{{ doc.route }}" class="btn btn-outline-primary btn-sm">Ver vuelo</a>
+        </div>
+    </div>
+</div>

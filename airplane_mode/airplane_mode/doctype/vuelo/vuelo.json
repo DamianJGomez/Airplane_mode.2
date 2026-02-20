@@ -1,0 +1,142 @@
+{
+ "actions": [],
+ "allow_guest_to_view": 1,
+ "allow_rename": 1,
+ "autoname": "{airplane}-.MM.-.YYYY.-.#####",
+ "creation": "2026-02-19 16:52:37.444763",
+ "default_view": "List",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "avion",
+  "fecha_salida",
+  "hora_salida",
+  "aeropuerto_salida",
+  "aeropuerto_entrada",
+  "codigo_aeropuerto_de_salida",
+  "codigo_aeropuerto_llegada",
+  "amended_from",
+  "status",
+  "is_published",
+  "route",
+  "duracion",
+  "precio_estandar",
+  "aerolinea_vuelo"
+ ],
+ "fields": [
+  {
+   "fieldname": "avion",
+   "fieldtype": "Link",
+   "label": "avion",
+   "options": "avion"
+  },
+  {
+   "fieldname": "fecha_salida",
+   "fieldtype": "Date",
+   "label": "Fecha de salida"
+  },
+  {
+   "fieldname": "hora_salida",
+   "fieldtype": "Time",
+   "label": "Hora de salida"
+  },
+  {
+   "fieldname": "aeropuerto_salida",
+   "fieldtype": "Link",
+   "label": "Aeropuerto de salida",
+   "options": "Aeropuerto"
+  },
+  {
+   "fieldname": "aeropuerto_entrada",
+   "fieldtype": "Link",
+   "label": "Aeropuerto de llegada",
+   "options": "Aeropuerto"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Vuelo",
+   "print_hide": 1,
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "default": "Programado",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Estado",
+   "options": "Programado\nCompletado\nCancelado"
+  },
+  {
+   "default": "0",
+   "fieldname": "is_published",
+   "fieldtype": "Check",
+   "label": "\u00bfEsta publicado?"
+  },
+  {
+   "fieldname": "route",
+   "fieldtype": "Data",
+   "label": "Ruta"
+  },
+  {
+   "fieldname": "duracion",
+   "fieldtype": "Duration",
+   "label": "Duracion"
+  },
+  {
+   "fetch_from": "aeropuerto_salida.c\u00f3digo",
+   "fieldname": "codigo_aeropuerto_de_salida",
+   "fieldtype": "Data",
+   "label": "C\u00f3digo Aeropuerto de salida"
+  },
+  {
+   "fetch_from": "aeropuerto_entrada.c\u00f3digo",
+   "fieldname": "codigo_aeropuerto_llegada",
+   "fieldtype": "Data",
+   "label": "C\u00f3digo Aeropuerto llegada"
+  },
+  {
+   "fieldname": "precio_estandar",
+   "fieldtype": "Currency",
+   "label": "Precio estandar"
+  },
+  {
+   "fetch_from": "avion.aerolinea",
+   "fieldname": "aerolinea_vuelo",
+   "fieldtype": "Read Only",
+   "label": "Aerolinea"
+  }
+ ],
+ "has_web_view": 1,
+ "index_web_pages_for_search": 1,
+ "is_published_field": "is_published",
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-02-20 16:29:22.282432",
+ "modified_by": "Administrator",
+ "module": "Airplane Mode",
+ "name": "Vuelo",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "route": "flights",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}
